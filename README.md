@@ -43,26 +43,46 @@
 
 | 想找什么 | 去哪看 |
 | --- | --- |
-| 游戏原图：头像、背景、道具、活动图、UI 贴图 | [`game-images/`](game-images/README.md) 里的 24 个分卷 |
-| 按名字、分组或 Bundle 搜某张图 | [`素材索引.csv`](素材索引.csv) |
+| 游戏原图：头像、背景、道具、活动图、UI 贴图 | 直接点开下面的 [图片素材目录](#图片素材目录)，按分类一张张翻 |
+| 按名字、分组或原始路径搜某张图 | [`素材索引.csv`](素材索引.csv) |
 | 其他作者的模板、启动流程和流水线 JSON | `公开素材库_5仓库.zip` |
 | 登录、更新、网络报错文案 | [`error_messages.zh-CN.txt`](error_messages.zh-CN.txt) |
 | 先过一眼预览 | [`preview/`](preview/) |
 
 ## 怎么用
 
-1. **只想翻图**：把 `game-images/` 里的 24 个分卷解压到同一个目录，会还原出 `apk_firstpack/`、`device_home_background/`、`device_localization/`、`device_ui/` 四个目录。想找特定图片，用 Excel 或文本编辑器打开 `素材索引.csv` 搜关键词，`相对路径（图片素材）` 一列就是它在压缩包里的位置。分卷清单、大小和 SHA-256 在 [`game-images/README.md`](game-images/README.md)。
-2. **想做模板**：解压 `公开素材库_5仓库.zip`，先看 `Higanoneko-MAAXXL/assets/resource/base/pipeline/startup.json`（含 63 个启动节点）和它引用的 518 张模板，能少走不少弯路。想自己截图做模板时，建议重新从当前版本的实机画面采集，尽量选稳定、不带倒计时和可变文字的区域；图片素材更适合当美术参考和定位素材。
-3. **想对报错文案**：打开 `error_messages.zh-CN.txt` 直接搜。文案提取自 APK 的 `localization-local_assets_all.bundle` zh-CN 本地化表，带 `{0}` / `{1}` 占位符的条目保留原样；个别前导 `n` 是换行标记残留，实际显示以游戏画面为准。
+1. **只想翻图**：不用再解压分卷了，图片已经按分类摊在仓库目录里。在 GitHub 上直接点进下表的目录就能看；想一次搬到本地，可以整仓克隆，或者只拉自己关心的目录：
 
-## 图片素材（24 个分卷）
+   ```powershell
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/fenghuo6183/XXL-Assets.git
+   cd XXL-Assets
+   git sparse-checkout set avatar item background preview
+   ```
 
-一共 6,397 张 PNG（2,889 张贴图与 3,508 张精灵，原始大小约 733 MB），按约 20–30 MB 切成 24 个 zip（合计约 699 MB），按原始分组目录保存。主要包括：
+2. **想按名字找图**：用 Excel 或文本编辑器打开 `素材索引.csv` 搜关键词。`相对路径（图片素材）` 一列保留的是整理前的原始分组路径，和仓库里的新目录名不完全一样，按文件名搜最准。
+3. **想做模板**：解压 `公开素材库_5仓库.zip`，先看 `Higanoneko-MAAXXL/assets/resource/base/pipeline/startup.json`（含 63 个启动节点）和它引用的 518 张模板，能少走不少弯路。想自己截图做模板时，建议重新从当前版本的实机画面采集，尽量选稳定、不带倒计时和可变文字的区域；图片素材更适合当美术参考和定位素材。
+4. **想对报错文案**：打开 `error_messages.zh-CN.txt` 直接搜。文案来自 APK 的 zh-CN 本地化表，带 `{0}` / `{1}` 占位符的条目保留原样；个别前导 `n` 是换行标记残留，实际显示以游戏画面为准。
 
-- 头像与头像框：`ui_single_avatar_assets_all/`（672 张）、`ui_single_avatarframe_assets_all/`（108 张）
-- 角色 / 玩家背景 / 事件 CG：`ui_single_playerbg_assets_all/`、`ui_single_hcg_assets_all/`、`ui_event_assets_all/` 等
-- 主页背景与本地化活动 / 帮助图：`device_home_background/`、`device_localization/`、`ui_gacha1_assets_all/`、`ui_gacha2_assets_all/`、`ui_bbq_assets_all/` 等
-- 其余游戏内可见的 UI、道具、按钮、战斗、场景与效果贴图
+## 图片素材目录
+
+一共 6,397 张 PNG（2,889 张贴图与 3,508 张精灵，约 702 MB），按用途和界面模块分好了目录：
+
+| 目录 | 数量 | 里面是什么 |
+| --- | ---: | --- |
+| [`avatar/`](avatar/) | 672 | 角色头像 |
+| [`avatar-frame/`](avatar-frame/) | 108 | 头像框 |
+| [`item/`](item/) | 1,176 | 道具与物品图标 |
+| [`background/player/`](background/player/) | 134 | 角色 / 玩家背景 |
+| [`background/title/`](background/title/) | 134 | 标题与加载背景 |
+| [`background/home/`](background/home/) | 262 | 主页背景与场景图 |
+| [`banner/`](banner/) | 124 | 活动与签到横幅 |
+| [`help/`](help/) | 126 | 帮助页配图 |
+| [`localization/`](localization/) | 65 | 本地化界面图片 |
+| [`firstpack/`](firstpack/) | 47 | 首包启动相关图片 |
+| [`ui/`](ui/) 其他模块 | 2,121 | `battle/`、`home/`、`event/`、`gacha/`、`mall/`、`music/`、`stage/`、`guild/`、`role/` 等 58 个界面模块目录 |
+| [`ui/character/`](ui/character/) | 755 | 角色相关界面素材，按 `csXXXXX` 分成 284 个子目录 |
+| [`ui/prefab/`](ui/prefab/) | 71 | 各页面预制件截图，按页面名分成 35 个子目录 |
+| [`ui/yiff/`](ui/yiff/) | 602 | 成人向角色立绘，按角色分成 57 个子目录，请自行斟酌 |
 
 相关版权归原权利人所有，详见文末「声明」。
 
@@ -102,4 +122,4 @@
 
 这份库能攒起来，得谢谢 Higanoneko、Kilohoflipped、da-fu-ni、TimerC60 几位作者把模板和流程公开出来，也谢谢每一个愿意把踩过的坑记下来的人。
 
-如果发现分卷、索引或链接有问题，直接开个 issue 就行。
+如果发现目录、索引或链接有问题，直接开个 issue 就行。
