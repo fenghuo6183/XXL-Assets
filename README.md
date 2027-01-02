@@ -9,7 +9,6 @@
 - 对应游戏版本：XXL `ver.1.7.3` / `IAR17312` / `BD202612292006`
 - 采集环境：MuMu 模拟器 Android 15，竖屏 1080×1920
 - 整理日期：2026-12-31
-- 配套项目：[MaaXXL](https://github.com/fenghuo6183/MaaXXL)，一个用 Rust 写的 Windows x64 桌面小助手
 
 ## 先看几张图
 
@@ -112,7 +111,6 @@
 - 图片素材与界面文案版权归原权利人所有，仅用于学习和交流；如权利人提出异议，会立即下架相关内容。
 - 游戏更新后，界面、文字和布局都可能变化，旧模板可能需要重新采集；图片素材是美术原料，做图像识别时优先使用当前版本的实机画面。
 - 5 个公开项目请按各自 LICENSE 使用（MIT / AGPL-3.0，详见压缩包内 LICENSE）。
-- 如果你想看 MaaXXL 的登录弹窗模板与真机帧核验记录，可以翻 [docs/LOGIN_POPUPS.md](https://github.com/fenghuo6183/MaaXXL/blob/main/docs/LOGIN_POPUPS.md)。
 
 ## 声明
 
